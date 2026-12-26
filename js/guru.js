@@ -134,10 +134,11 @@
       if (!f) return; mu.replaceChildren(status(`Membaca ${f.name}…`));
       try {
         const baru = await Import.baca(f), kurang = baru.filter(s => s.betul < 0).length;
+        const namakan = D.soalan.length || !D.tajuk.trim();   // topik baharu mengambil nama fail
         const topikBaru = () => { if (bolehTinggal()) { baru.forEach(s => { s.id = uid(); }); buka({ ...topikKosong(), tajuk: f.name.replace(/\.[^.]+$/, '').slice(0, 90), soalan: baru }, true); } };
         const masukkan = ganti => () => { if (ganti && !confirm(`Ganti semua soalan dalam topik "${D.tajuk}"? Soalan lama topik ini akan hilang selepas disimpan.`)) return; baru.forEach(s => { s.id = uid(); }); D.soalan = ganti ? baru : [...D.soalan, ...baru]; ubah(); lukis(); mu.replaceChildren(status(`${baru.length} soalan dimasukkan. Semak di bawah, kemudian tekan Simpan topik.`)); kira.scrollIntoView({ behavior: 'smooth' }); };
         mu.replaceChildren(h('p', { textContent: `${baru.length} soalan ditemui dalam ${f.name}.` }), kurang ? status(`${kurang} soalan tiada jawapan betul. Soalan itu akan ditanda merah untuk anda pilih jawapannya.`, true) : '',
-          h('div', { className: 'bar' }, D.soalan.length ? h('button', { className: 'btn utama', textContent: 'Jadikan topik baharu', onclick: topikBaru }) : '', h('button', { className: D.soalan.length ? 'btn' : 'btn utama', textContent: 'Tambah pada topik ini', onclick: masukkan(false) }), D.soalan.length ? h('button', { className: 'btn', textContent: 'Ganti semua soalan', onclick: masukkan(true) }) : ''));
+          h('div', { className: 'bar' }, namakan ? h('button', { className: 'btn utama', textContent: 'Jadikan topik baharu', onclick: topikBaru }) : '', h('button', { className: namakan ? 'btn' : 'btn utama', textContent: 'Tambah pada topik ini', onclick: masukkan(false) }), D.soalan.length ? h('button', { className: 'btn', textContent: 'Ganti semua soalan', onclick: masukkan(true) }) : ''));
       } catch (e) { mu.replaceChildren(status(e.message, true)); }
     }
     const simpan = h('button', { className: 'btn utama', textContent: 'Simpan topik', onclick: () => {

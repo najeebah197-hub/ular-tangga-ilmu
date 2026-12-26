@@ -57,6 +57,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .kedudukan li.kini{background:color-mix(in srgb,var(--w) 13%,#fff);border-color:var(--w)}
 .kedudukan .lencana{grid-row:1/3;width:40px;height:40px}
 .nama,.semakan summary b,#g-nama,.q-nama{text-align:left}
+[dir=rtl] :is(.nama,.semakan summary b,#g-nama,.q-nama){text-align:right}
+[dir=rtl] :is(input,textarea):placeholder-shown{direction:rtl;text-align:right}
+#papan,.kiub{direction:ltr}
+.suis.pilih-bahasa button{min-height:38px;padding:4px 12px;white-space:nowrap}
+.tajuk-dialog>div:first-child{flex:1 1 260px}
+.atas .pilih-bahasa{background:#ffffff1f;border-radius:12px;padding:3px}.atas .pilih-bahasa button{color:#fff;min-width:42px;padding:2px 8px}.atas .pilih-bahasa button[aria-pressed=true]{background:var(--emas);color:#1d2b21}
 .nama{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:1.05rem;line-height:1.3}
 .kedudukan b{font-weight:600;font-variant-numeric:tabular-nums}
 .kedudukan small{display:none}
@@ -160,7 +166,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
   .kanan-sisi{order:1}.kiri-sisi{order:2}.haiwan{display:none}.cara{display:block}
   .dadu{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px}.kiub-btn{grid-row:1/4;padding:14px}.kiub{--z:76px}.kata{min-height:2.8em}
 }
-@media(max-width:620px){.baris-medan{grid-template-columns:1fr}.pilihan{grid-template-columns:1fr}.jawab{min-height:58px}.kaki .baling{width:100%}.jenama{display:grid;gap:0}.kelas-mod{grid-template-columns:1fr;justify-items:center}.kelas-mod .medan{width:100%}.dialog{border-width:4px;border-radius:20px}.tirai{padding:8px}.atas{padding:6px 12px}.q-jam{width:64px}}
+@media(max-width:620px){.atas .pilih-bahasa{display:none}.baris-medan{grid-template-columns:1fr}.pilihan{grid-template-columns:1fr}.jawab{min-height:58px}.kaki .baling{width:100%}.jenama{display:grid;gap:0}.kelas-mod{grid-template-columns:1fr;justify-items:center}.kelas-mod .medan{width:100%}.dialog{border-width:4px;border-radius:20px}.tirai{padding:8px}.atas{padding:6px 12px}.q-jam{width:64px}}
 @media(prefers-reduced-motion:reduce){.konfeti{display:none}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 
 /* ---------- Panel guru ---------- */

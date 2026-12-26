@@ -77,8 +77,9 @@
       svg.append(s('rect', { x: -36, y: -36, width: 1072, height: 1072, rx: 34, fill: '#6b3f1a' }), s('rect', { x: -28, y: -28, width: 1056, height: 1056, rx: 28, fill: '#a8692f' }),
         s('path', { d: 'M-14-19H1014M-14 1019H1014M-19-10V1010M1019-10V1010', stroke: '#c98a48', 'stroke-width': 4, 'stroke-linecap': 'round' }),
         petak, s('path', { d: Array.from({ length: 11 }, (_, i) => `M0 ${i * 100}H1000M${i * 100} 0V1000`).join(''), stroke: '#fff', 'stroke-width': 4 }),
-        hiasan, T, U, nombor, kata(92, 922, 'START'), kata(96, 89, 'FINISH'), this.kesan, this.lapis);
+        hiasan, T, U, nombor, this.tMula = kata(92, 922, 'START'), this.tTamat = kata(96, 89, 'FINISH'), this.kesan, this.lapis);
     }
+    label(mula, tamat) { this.tMula.textContent = mula; this.tTamat.textContent = tamat; }
     pasang(pemain) {
       this.lapis.replaceChildren(); this.kesan.replaceChildren();
       this.token = pemain.map((p, i) => { const g = s('g', { class: 'token' }), dalam = s('g'); dalam.innerHTML = '<ellipse cy="50" rx="34" ry="8" fill="#0003"/>' + muka(p.token, p.warna); g.append(dalam); this.lapis.append(g); return { g, dalam, petak: p.petak || 1, x: 0, y: 0, z: 1, i }; });

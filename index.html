@@ -5,58 +5,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ular Tangga Ilmu: Zoo Adventure</title>
 <link rel="icon" href="assets/ikon.svg">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="main">
 <header class="atas">
-  <div class="jenama"><h1>Ular Tangga Ilmu</h1><p id="topik"></p></div>
+  <div class="jenama"><h1 data-t="tajuk">Ular Tangga Ilmu</h1><p id="topik"></p></div>
   <nav class="alat" aria-label="Kawalan">
-    <button class="ikon" id="b-bunyi" aria-label="Bunyi" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><g id="i-bunyi"><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></g><g id="i-senyap" hidden><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></g></svg></button>
-    <button class="ikon" id="b-penuh" aria-label="Skrin penuh" title="Skrin penuh"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    <div class="suis pilih-bahasa pendek" role="group" aria-label="Bahasa" data-t-label="bahasa"></div>
+    <button class="ikon" id="b-bunyi" aria-label="Bunyi" data-t-label="bunyi" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><g id="i-bunyi"><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></g><g id="i-senyap" hidden><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></g></svg></button>
+    <button class="ikon" id="b-penuh" aria-label="Skrin penuh" title="Skrin penuh" data-t-label="penuh" data-t-tajuk="penuh"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
   </nav>
 </header>
 
 <main class="pentas">
   <aside class="sisi kiri-sisi">
-    <section class="kad"><h2>Kedudukan pemain</h2><ol class="kedudukan" id="kedudukan"></ol></section>
-    <section class="kad cara"><h2>Cara bermain</h2><ol><li>Baling dadu, kemudian jawab soalan.</li><li>Betul, token maju. Salah, token kekal.</li><li>Kaki tangga membawa anda naik.</li><li>Kepala ular membawa anda turun.</li><li>Sampai tepat ke petak 100 untuk menang.</li></ol></section>
+    <section class="kad"><h2 data-t="kedudukan">Kedudukan pemain</h2><ol class="kedudukan" id="kedudukan"></ol></section>
+    <section class="kad cara"><h2 data-t="cara">Cara bermain</h2><ol><li data-t="c1">Baling dadu, kemudian jawab soalan.</li><li data-t="c2">Betul, token maju. Salah, token kekal.</li><li data-t="c3">Kaki tangga membawa anda naik.</li><li data-t="c4">Kepala ular membawa anda turun.</li><li data-t="c5">Sampai tepat ke petak 100 untuk menang.</li></ol></section>
     <div class="haiwan" id="kiri-haiwan" aria-hidden="true"></div>
   </aside>
-  <div class="bingkai"><svg id="papan" role="img" aria-label="Papan ular tangga 1 hingga 100"></svg></div>
+  <div class="bingkai"><svg id="papan" role="img" aria-label="Papan ular tangga 1 hingga 100" data-t-label="papan"></svg></div>
   <aside class="sisi kanan-sisi">
-    <section class="kad giliran" id="kad-giliran"><span id="g-token"></span><div><h2>Giliran semasa</h2><p id="g-nama"></p><p class="nota" id="g-petak"></p></div></section>
+    <section class="kad giliran" id="kad-giliran"><span id="g-token"></span><div><h2 data-t="giliran">Giliran semasa</h2><p id="g-nama"></p><p class="nota" id="g-petak"></p></div></section>
     <section class="kad dadu">
       <button class="kiub-btn" id="kiub-btn" tabindex="-1" aria-hidden="true"><span class="kiub" id="kiub" data-n="0"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="m5"></i><i class="m6"></i></span></button>
       <p class="kata" id="kata" role="status"></p>
-      <button class="btn baling" id="b-baling">Baling dadu</button>
-      <button class="btn" id="b-langkau">Pemain seterusnya</button>
+      <button class="btn baling" id="b-baling" data-t="baling">Baling dadu</button>
+      <button class="btn" id="b-langkau" data-t="langkau">Pemain seterusnya</button>
     </section>
-    <div class="dua-btn"><button class="btn" id="b-ulang">Mula semula</button><button class="btn" id="b-henti">Tamatkan</button></div>
+    <div class="dua-btn"><button class="btn" id="b-ulang" data-t="ulang">Mula semula</button><button class="btn" id="b-henti" data-t="henti">Tamatkan</button></div>
     <div class="haiwan" id="kanan-haiwan" aria-hidden="true"></div>
   </aside>
 </main>
 
 <div class="tirai" id="t-mula">
   <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="h-mula">
-    <div class="tajuk-dialog"><div><h2 id="h-mula">Ular Tangga Ilmu</h2><p class="nota">Baling dadu, jawab soalan, sampai ke petak 100!</p></div><a class="btn" href="guru.html">Panel guru</a></div>
+    <div class="tajuk-dialog"><div><h2 id="h-mula" data-t="tajuk">Ular Tangga Ilmu</h2><p class="nota" data-t="subtajuk">Baling dadu, jawab soalan, sampai ke petak 100!</p></div><div class="suis pilih-bahasa" role="group" aria-label="Bahasa" data-t-label="bahasa"></div><a class="btn" href="guru.html" data-t="panel">Panel guru</a></div>
     <div class="baris-medan">
-      <label class="medan">Topik<select id="f-set"></select></label>
-      <label class="medan">Kelas<input id="f-kelas" maxlength="40" placeholder="Contoh: 4 Mutiara" autocomplete="off"></label>
-      <label class="medan">Masa menjawab<select id="f-masa"><option value="10">10 saat</option><option value="20">20 saat</option><option value="30">30 saat</option><option value="60">1 minit</option><option value="0">Tiada had</option></select></label>
+      <label class="medan"><span data-t="topik">Topik</span><select id="f-set"></select></label>
+      <label class="medan"><span data-t="kelas">Kelas</span><input id="f-kelas" maxlength="40" placeholder="Contoh: 4 Mutiara" data-t-contoh="contoh_kelas" autocomplete="off"></label>
+      <label class="medan"><span data-t="masa">Masa menjawab</span><select id="f-masa"><option value="10" data-t="m10">10 saat</option><option value="20" data-t="m20">20 saat</option><option value="30" data-t="m30">30 saat</option><option value="60" data-t="m60">1 minit</option><option value="0" data-t="m0">Tiada had</option></select></label>
     </div>
-    <div class="suis" role="group" aria-label="Mod permainan"><button type="button" id="mod-pemain">Beberapa pemain</button><button type="button" id="mod-kelas">Satu kelas, satu token</button></div>
-    <div id="p-pemain" class="petak-mod"><div class="bil-baris"><span>Bilangan pemain</span><div class="suis kecil" id="bil" role="group" aria-label="Bilangan pemain"></div></div><div class="senarai-pemain" id="senarai-pemain"></div><p class="nota">Isi nama pelajar atau kumpulan supaya jawapan mereka boleh disemak. Tekan token untuk menukar haiwan.</p></div>
-    <div id="p-kelas" class="petak-mod kelas-mod" hidden><div id="token-kelas"></div><label class="medan">Nama pelajar (tidak wajib)<textarea id="f-murid" rows="5" placeholder="Satu nama setiap baris" dir="auto"></textarea><span class="nota">Jika diisi, pelajar menjawab mengikut giliran dan jawapan setiap orang direkod.</span></label></div>
-    <div class="kaki"><p class="nota" id="nota-mula" role="status"></p><button class="btn baling" id="b-mula">Mula bermain</button></div>
+    <div class="suis" role="group" aria-label="Mod permainan" data-t-label="mod"><button type="button" id="mod-pemain" data-t="mod_pemain">Beberapa pemain</button><button type="button" id="mod-kelas" data-t="mod_kelas">Satu kelas, satu token</button></div>
+    <div id="p-pemain" class="petak-mod"><div class="bil-baris"><span data-t="bil">Bilangan pemain</span><div class="suis kecil" id="bil" role="group" aria-label="Bilangan pemain" data-t-label="bil"></div></div><div class="senarai-pemain" id="senarai-pemain"></div><p class="nota" data-t="nota_nama">Isi nama pelajar atau kumpulan supaya jawapan mereka boleh disemak. Tekan token untuk menukar haiwan.</p></div>
+    <div id="p-kelas" class="petak-mod kelas-mod" hidden><div id="token-kelas"></div><label class="medan"><span data-t="murid">Nama pelajar (tidak wajib)</span><textarea id="f-murid" rows="5" placeholder="Satu nama setiap baris" data-t-contoh="murid_contoh" dir="auto"></textarea><span class="nota" data-t="nota_murid">Jika diisi, pelajar menjawab mengikut giliran dan jawapan setiap orang direkod.</span></label></div>
+    <div class="kaki"><p class="nota" id="nota-mula" role="status"></p><button class="btn baling" id="b-mula" data-t="mula">Mula bermain</button></div>
   </section>
 </div>
 
 <div class="tirai" id="t-soalan" hidden>
   <section class="dialog soal" id="kad-soalan" role="dialog" aria-modal="true" aria-labelledby="q-teks">
-    <div class="q-atas"><span id="q-token"></span><div><p class="q-nama" id="q-nama" dir="auto"></p><p class="nota" id="q-hadiah"></p></div><div class="q-jam" id="q-jam"><b id="q-masa" role="timer"></b><span>saat</span><i><u id="q-bar"></u></i></div></div>
+    <div class="q-atas"><span id="q-token"></span><div><p class="q-nama" id="q-nama" dir="auto"></p><p class="nota" id="q-hadiah"></p></div><div class="q-jam" id="q-jam"><b id="q-masa" role="timer"></b><span data-t="saat">saat</span><i><u id="q-bar"></u></i></div></div>
     <h2 id="q-teks" tabindex="-1"></h2>
     <div class="pilihan" id="q-pilihan"></div>
-    <div class="q-bawah"><div class="q-hasil" id="q-hasil" role="status" hidden><p id="q-kata"></p><button class="btn baling" id="b-terus">Teruskan</button></div><button class="btn" id="b-jeda">Jeda masa</button></div>
+    <div class="q-bawah"><div class="q-hasil" id="q-hasil" role="status" hidden><p id="q-kata"></p><button class="btn baling" id="b-terus" data-t="teruskan">Teruskan</button></div><button class="btn" id="b-jeda">Jeda masa</button></div>
   </section>
 </div>
 
@@ -64,17 +65,18 @@
   <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="h-tamat">
     <div class="jumpa"><div class="raikan" id="raikan"></div><h2 id="h-tamat"></h2><p class="nota" id="status-simpan" role="status"></p></div>
     <ol class="ringkas" id="ringkas"></ol>
-    <div><h3>Semakan jawapan</h3><div class="semakan" id="semakan"></div></div>
-    <div class="kaki"><button class="btn" id="b-tukar">Tukar pemain atau topik</button><button class="btn baling" id="b-lagi">Main lagi</button></div>
+    <div><h3 data-t="semakan">Semakan jawapan</h3><div class="semakan" id="semakan"></div></div>
+    <div class="kaki"><button class="btn" id="b-tukar" data-t="tukar">Tukar pemain atau topik</button><button class="btn baling" id="b-lagi" data-t="lagi">Main lagi</button></div>
   </section>
 </div>
 <div class="konfeti" id="konfeti" aria-hidden="true"></div>
 
-<script src="js/config.js?v=2"></script>
-<script src="js/api.js?v=2"></script>
-<script src="js/soalan-asas.js?v=2"></script>
-<script src="js/bunyi.js?v=2"></script>
-<script src="js/papan.js?v=2"></script>
-<script src="js/game.js?v=2"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/api.js?v=3"></script>
+<script src="js/bahasa.js?v=3"></script>
+<script src="js/soalan-asas.js?v=3"></script>
+<script src="js/bunyi.js?v=3"></script>
+<script src="js/papan.js?v=3"></script>
+<script src="js/game.js?v=3"></script>
 </body>
 </html>
