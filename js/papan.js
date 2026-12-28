@@ -126,5 +126,5 @@
       }
     }
   }
-  window.Zoo = { Papan, HAIWAN, lencana, TANGGA, ULAR, pusat };
+  window.Zoo = { Papan, HAIWAN, lencana, TANGGA, ULAR, WARNA_ULAR, pusat };
 })();

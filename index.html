@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ular Tangga Ilmu: Zoo Adventure</title>
 <link rel="icon" href="assets/ikon.svg">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 </head>
 <body class="main">
 <header class="atas">
@@ -44,11 +45,12 @@
       <label class="medan"><span data-t="topik">Topik</span><select id="f-set"></select></label>
       <label class="medan"><span data-t="kelas">Kelas</span><input id="f-kelas" maxlength="40" placeholder="Contoh: 4 Mutiara" data-t-contoh="contoh_kelas" autocomplete="off"></label>
       <label class="medan"><span data-t="masa">Masa menjawab</span><select id="f-masa"><option value="10" data-t="m10">10 saat</option><option value="20" data-t="m20">20 saat</option><option value="30" data-t="m30">30 saat</option><option value="60" data-t="m60">1 minit</option><option value="0" data-t="m0">Tiada had</option></select></label>
+      <label class="medan"><span data-t="paparan">Paparan</span><select id="f-paparan"><option value="auto" data-t="p_auto">Automatik</option><option value="tinggi" data-t="p_tinggi">3D penuh</option><option value="sederhana" data-t="p_sederhana">3D sederhana</option><option value="ringan3" data-t="p_ringan3">3D ringan</option><option value="2d" data-t="p_2d">2D (paling ringan)</option></select></label>
     </div>
     <div class="suis" role="group" aria-label="Mod permainan" data-t-label="mod"><button type="button" id="mod-pemain" data-t="mod_pemain">Beberapa pemain</button><button type="button" id="mod-kelas" data-t="mod_kelas">Satu kelas, satu token</button></div>
     <div id="p-pemain" class="petak-mod"><div class="bil-baris"><span data-t="bil">Bilangan pemain</span><div class="suis kecil" id="bil" role="group" aria-label="Bilangan pemain" data-t-label="bil"></div></div><div class="senarai-pemain" id="senarai-pemain"></div><p class="nota" data-t="nota_nama">Isi nama pelajar atau kumpulan supaya jawapan mereka boleh disemak. Tekan token untuk menukar haiwan.</p></div>
     <div id="p-kelas" class="petak-mod kelas-mod" hidden><div id="token-kelas"></div><label class="medan"><span data-t="murid">Nama pelajar (tidak wajib)</span><textarea id="f-murid" rows="5" placeholder="Satu nama setiap baris" data-t-contoh="murid_contoh" dir="auto"></textarea><span class="nota" data-t="nota_murid">Jika diisi, pelajar menjawab mengikut giliran dan jawapan setiap orang direkod.</span></label></div>
-    <div class="kaki"><p class="nota" id="nota-mula" role="status"></p><button class="btn baling" id="b-mula" data-t="mula">Mula bermain</button></div>
+    <div class="kaki"><div><p class="nota" id="nota-mula" role="status"></p><p class="nota" id="nota-3d" role="status"></p></div><button class="btn baling" id="b-mula" data-t="mula">Mula bermain</button></div>
   </section>
 </div>
 
@@ -71,12 +73,13 @@
 </div>
 <div class="konfeti" id="konfeti" aria-hidden="true"></div>
 
-<script src="js/config.js?v=3"></script>
-<script src="js/api.js?v=3"></script>
-<script src="js/bahasa.js?v=3"></script>
-<script src="js/soalan-asas.js?v=3"></script>
-<script src="js/bunyi.js?v=3"></script>
-<script src="js/papan.js?v=3"></script>
-<script src="js/game.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/api.js?v=4"></script>
+<script src="js/bahasa.js?v=4"></script>
+<script src="js/soalan-asas.js?v=4"></script>
+<script src="js/bunyi.js?v=4"></script>
+<script src="js/papan.js?v=4"></script>
+<script src="js/paparan.js?v=4"></script>
+<script src="js/game.js?v=4"></script>
 </body>
 </html>

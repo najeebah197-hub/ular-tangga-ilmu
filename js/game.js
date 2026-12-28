@@ -1,8 +1,8 @@
 /* Aliran permainan: baling dadu, jawab soalan, betul = bergerak, salah = kekal di petak yang sama. */
 (() => {
-  const { h, teks, arah, baca, simpan, uid } = TT, { Papan, HAIWAN, lencana, TANGGA, ULAR } = Zoo, { kt, papar } = Bahasa, $ = id => document.getElementById(id);
+  const { h, teks, arah, baca, simpan, uid } = TT, { HAIWAN, lencana, TANGGA, ULAR } = Zoo, { kt, papar } = Bahasa, $ = id => document.getElementById(id);
   const WARNA = ['#e5484d', '#2f80ed', '#2b9a4a', '#eab308', '#8e4ec6', '#f2711c'], JENIS = Object.keys(HAIWAN);
-  const asal = () => ({ setId: '', kelas: '', masa: 30, bunyi: true, mod: 'pemain', bil: 6, murid: '', tokenKelas: 'jip', pemain: ['singa', 'gajah', 'zirafah', 'panda', 'monyet', 'harimau'].map(token => ({ nama: '', token })) });
+  const asal = () => ({ setId: '', kelas: '', masa: 30, bunyi: true, mod: 'pemain', bil: 6, murid: '', tokenKelas: 'jip', paparan: 'auto', pemain: ['singa', 'gajah', 'zirafah', 'panda', 'monyet', 'harimau'].map(token => ({ nama: '', token })) });
   const T = { ...asal(), ...baca('ut-tetapan', {}) };
   if (!Array.isArray(T.pemain) || T.pemain.length !== 6 || T.pemain.some(p => !HAIWAN[p?.token])) T.pemain = asal().pemain;
   if (!HAIWAN[T.tokenKelas]) T.tokenKelas = 'jip';
@@ -11,14 +11,14 @@
   const sah = s => s && s.id && Array.isArray(s.soalan) && s.soalan.length;
   let sets = baca('ut-set', []).filter(sah); if (!sets.length) sets = [SET_ASAS];
   let set = sets[0], G = null;
-  const papan = new Papan($('papan')), rehat = ms => new Promise(r => setTimeout(r, ms));
+  const papan = new Paparan($('papan'), document.querySelector('.bingkai')), rehat = ms => new Promise(r => setTimeout(r, ms));
 
   // Permainan yang terputus (halaman ditutup atau dimuat semula) tetap dihantar ke database
   const tergantung = baca('ut-semasa', null); if (tergantung?.jawapan?.length && TT.rekod(tergantung)) simpan('ut-semasa', null);
 
   // ---------- Skrin mula ----------
   function binaMula() {
-    $('f-kelas').value = T.kelas; $('f-masa').value = String(T.masa); if (!$('f-masa').value) $('f-masa').value = '30'; $('f-murid').value = T.murid; isiSet(); mod();
+    $('f-kelas').value = T.kelas; $('f-masa').value = String(T.masa); if (!$('f-masa').value) $('f-masa').value = '30'; $('f-murid').value = T.murid; $('f-paparan').value = T.paparan; if (!$('f-paparan').value) $('f-paparan').value = T.paparan = 'auto'; isiSet(); mod();
   }
   function mod() {
     for (const m of ['kelas', 'pemain']) $('mod-' + m).setAttribute('aria-pressed', String(T.mod === m));
@@ -49,7 +49,7 @@
     G = { id: uid(), mula: new Date(), satu, n: 0, sibuk: false, tamat: false, log: [], baris: [], giliran: 0, murid: satu ? [...new Set(T.murid.split(/[\n,;]+/).map(x => x.trim().slice(0, 40)).filter(Boolean))] : [],
       pemain: satu ? [{ nama: 'Satu kelas', token: T.tokenKelas, warna: WARNA[0], petak: 1 }] : T.pemain.slice(0, T.bil).map((p, i) => ({ nama: nama[i], token: p.token, warna: WARNA[i], petak: 1 })) };
     G.pemain.forEach(p => { p.betul = p.salah = 0; });
-    papan.pasang(G.pemain); $('t-mula').hidden = $('t-tamat').hidden = true; $('konfeti').replaceChildren(); $('kiub').dataset.n = 0; $('kiub').classList.remove('golek');
+    papan.pasang(G.pemain); papan.pandang(false); $('t-mula').hidden = $('t-tamat').hidden = true; $('konfeti').replaceChildren(); $('kiub').dataset.n = 0; $('kiub').classList.remove('golek');
     $('b-langkau').hidden = G.pemain.length < 2 && G.murid.length < 2; document.body.classList.toggle('satu', satu);
     segar(); kata('k_mula'); Bunyi.ding(); $('b-baling').focus();
   }
@@ -130,7 +130,7 @@
     const nama = G.satu ? [...new Set(G.log.map(x => x.pemain))] : G.pemain.map(p => p.nama); $('semakan').replaceChildren(...nama.map(semak));
     hantarRekod(!!juara, menang ? menang.nama : '');
     if (juara) { kata('k_100', undefined, 'betul'); Bunyi.menang(); $('konfeti').replaceChildren(...Array.from({ length: 70 }, (_, i) => { const e = h('i'); e.style.cssText = `--x:${Math.random() * 100}%;--d:${Math.random() * 1.6}s;--c:${WARNA[i % 6]}`; return e; })); await rehat(1500); }
-    if (G === kini) { $('t-tamat').hidden = false; $('t-tamat').scrollTop = 0; $('b-lagi').focus({ preventScroll: true }); }
+    if (G === kini) { papan.raikan(); $('t-tamat').hidden = false; $('t-tamat').scrollTop = 0; $('b-lagi').focus({ preventScroll: true }); }
   }
   function semak(nama) {
     const L = G.log.filter(x => x.pemain === nama), b = L.filter(x => x.betul).length;
@@ -139,7 +139,7 @@
   }
 
   // ---------- Kawalan ----------
-  function keMula() { G = null; $('t-tamat').hidden = true; $('konfeti').replaceChildren(); $('t-mula').hidden = false; binaMula(); }
+  function keMula() { G = null; papan.pasang([]); papan.pandang(true); $('t-tamat').hidden = true; $('konfeti').replaceChildren(); $('t-mula').hidden = false; binaMula(); }
   const rupa = () => { Bunyi.hidup = T.bunyi; $('b-bunyi').setAttribute('aria-pressed', String(T.bunyi)); $('b-bunyi').title = kt(T.bunyi ? 'bunyi_1' : 'bunyi_0'); $('i-bunyi').toggleAttribute('hidden', !T.bunyi); $('i-senyap').toggleAttribute('hidden', T.bunyi); };
   $('mod-kelas').onclick = () => { T.mod = 'kelas'; ingat(); mod(); }; $('mod-pemain').onclick = () => { T.mod = 'pemain'; ingat(); mod(); };
   $('b-mula').onclick = $('b-lagi').onclick = mula; $('b-tukar').onclick = keMula; $('b-baling').onclick = $('kiub-btn').onclick = baling;
@@ -153,10 +153,13 @@
   let nota = null; const catat = k => { nota = k; $('nota-mula').textContent = k ? kt(k) : ''; };
   // Tukar bahasa bila-bila masa tanpa mengganggu permainan atau medan yang sudah diisi
   addEventListener('bahasa', () => {
-    papan.label(kt('start'), kt('finish')); rupa(); catat(nota);
+    papan.label(kt('start'), kt('finish')); rupa(); catat(nota); papan.status($('nota-3d').dataset.k || '');
     if (G) { segar(); if (ayat) kata(...ayat); } else { T.setId = $('f-set').value || T.setId; isiSet(); mod(); }
   });
-  papan.pasang([]); keMula(); Bahasa.guna();
+  papan.rehat = () => !$('t-soalan').hidden || !$('t-tamat').hidden;
+  papan.status = k => { const n = $('nota-3d'); n.dataset.k = k; n.textContent = k ? kt('p3_' + k) : ''; };
+  $('f-paparan').onchange = e => { T.paparan = e.target.value; ingat(); papan.pilih(T.paparan); };
+  keMula(); Bahasa.guna(); papan.pilih(T.paparan);
 
   if (!TT.sedia) catat('n_putus');
   else {
